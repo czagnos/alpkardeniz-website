@@ -5,8 +5,8 @@
       "title": "Pide ve menü",
       "items": [
         {
-          "q": "İlk kez geliyorum, hangi pideyi önerirsiniz?",
-          "a": ["İlk siparişiniz için <a href=\"/menu#kavurmali\">yuvarlak kavurmalı pidemizi</a> öneriyoruz. Fiyatı {{ products.kavurmali.price }} TL. İsterseniz {{ menu.eggExtraPrice }} TL’ye yumurta ekletebilirsiniz. İki kişiyseniz bir de <a href=\"/menu#trabzon-peynirli-pide\">Trabzon peynirli pide</a> söyleyip iki çeşidi paylaşabilirsiniz."]
+          "q": "Kavurmalı pideye yumurta dahil mi?",
+          "a": ["Hayır. <a href=\"/menu#kavurmali\">Kavurmalı pide</a> {{ products.kavurmali.price }} TL. Fotoğrafta görünen yumurtayı isteğe bağlı olarak ekliyoruz. Yumurta ilavesi {{ menu.eggExtraPrice }} TL."]
         },
         {
           "q": "Bakırköy’de kapalı kıymalı pidenizi nasıl hazırlıyorsunuz?",
@@ -30,7 +30,7 @@
         },
         {
           "q": "Pideyi istediğim şekilde yaptırabilir miyim?",
-          "a": ["Evet. Her pide yuvarlak veya uzun yapılabilir; <a href=\"/menu\">menüdeki</a> şekil bizim önerimizdir."]
+          "a": ["Evet. <a href=\"/menu\">Menüdeki</a> tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz."]
         },
         {
           "q": "Pideye yumurta eklenebilir mi?",

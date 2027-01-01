@@ -323,7 +323,6 @@ for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.ht
   const nav = { [page.nav]: ' aria-current="page"' };
   const ctx = {
     site, menu, products, page, nav, bodyEnd,
-    pairPrice: products.kavurmali.price + products['trabzon-peynirli-pide'].price,
     canonical: site.url + page.path,
     gallerySizes: GALLERY_SIZES,
     headStart: headExtra,

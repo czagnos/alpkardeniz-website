@@ -4,7 +4,7 @@
   "sections": [
     {
       "title": "Pide Çeşitleri",
-      "note": "Her pideyi yuvarlak veya uzun hazırlayabiliriz. Menüdeki şekiller önerimizdir. Yumurta ilavesi +{{ eggExtraPrice }} TL.",
+      "note": "Tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz. Yumurta ilavesi +{{ eggExtraPrice }} TL.",
       "items": [
         { "name": "Yağlı", "id": "yagli-pide", "price": 360,
           "description": "Yuvarlak · Trabzon ve Rize tereyağı" },

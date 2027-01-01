@@ -134,8 +134,8 @@ def check():
     prices = {it['id']: it['price'] for it in products}
     assert next(link for link in guide.urls if link.startswith('/menu#')) == '/menu#kavurmali'
     assert '/menu#kavurmali' in pages['/'].urls and '/menu#kavurmali' in pages['/sss'].urls
-    pair = prices['kavurmali'] + prices['trabzon-peynirli-pide']
-    assert f'{pair} TL' in guide.text and f"{menu['eggExtraPrice']} TL" in guide.text
+    assert '/menu#trabzon-peynirli-pide' in guide.urls and '/menu#yagli-pide' in guide.urls
+    assert f"{menu['eggExtraPrice']} TL" in guide.text
     for href in guide.urls:
         if href.startswith('/menu#'):
             assert str(prices[href.split('#')[1]]) + ' TL' in guide.text, href
@@ -144,7 +144,7 @@ def check():
     assert len(answers) == sum(len(group['items']) for group in data('faq')['groups'])
     for item in answers:
         assert item['name'] in faq.text and item['acceptedAnswer']['text'] in faq.text, item['name']
-    print(f'{len(listed)} ürün, fiyatlar, rehber toplamı ve {len(answers)} soru doğrulandı.')
+    print(f'{len(listed)} ürün, rehberdeki fiyatlar ve {len(answers)} soru doğrulandı.')
 
 
 if __name__ == '__main__':

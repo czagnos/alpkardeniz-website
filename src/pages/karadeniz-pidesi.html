@@ -3,7 +3,7 @@
   "path": "/karadeniz-pidesi",
   "nav": "guide",
   "title": "Karadeniz pidesi rehberi | Alp Karadeniz Pidecisi, İstanbul",
-  "description": "Kapalı kıymalı, açık kavurmalı kaşarlı ve yuvarlak yağlı pide arasındaki farkları keşfedin. Bakırköy’deki mutfağımızdan öneriler ve güncel fiyatlar."
+  "description": "Bakırköy’de ilk ziyaret için yuvarlak kavurmalı pideyi öneriyoruz. Açık ve kapalı pidelerimizi karşılaştırın, iki kişilik önerimizi ve fiyatları görün."
 }
 -->
 {{> header }}
@@ -15,23 +15,24 @@
       <span class="kicker__rule"></span>
     </div>
     <h1 class="page-title">Hangi Karadeniz pidesini seçmeli?</h1>
-    <p class="reserve__intro">Yumuşak bir iç mi, üstü kızarmış peynir mi? İlk siparişiniz için üç pideyi hamurun şekli, iç harcı ve fiyatıyla karşılaştırın.</p>
+    <p class="reserve__intro">Kavurmalı pideyi yuvarlak mı, açık ve kaşarlı mı seversiniz? Hamurun şekline, iç harcına ve fiyatına göre seçin.</p>
     <nav aria-label="Pide şekilleri" class="menu-jump">
-      <a href="#kapali">Kapalı</a><a href="#acik">Açık</a><a href="#yuvarlak">Yuvarlak</a>
+      <a href="#yuvarlak">Yuvarlak</a><a href="#acik">Açık</a><a href="#kapali">Kapalı</a>
     </nav>
   </div>
-  <section class="guide-row" id="kapali">
-    <img data-img="kapali-pide-tugla" data-eager sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Kenarları üstte birleşen kapalı pide, metal tepside">
+  <section class="guide-row" id="yuvarlak">
+    <img data-img="kavurmali-pide-tabak" data-eager sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Ahşap tabakta yuvarlak kavurmalı pide, isteğe bağlı yumurta ilavesiyle">
     <div>
-      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>01 · Kapalı</span>
-      <h2>Kapalı kıymalı pide</h2>
-      <p>İnce açtığımız hamura dana kıymasını yayıp iki kenarı üstte birleştiriyoruz. Hamur fırında kızarırken içeride kalan buhar kıymanın suyunu koruyor.</p>
-      <p>İlk dilimi ortadan kesince yumuşak içi, uçlarda ise daha kıtır hamuru tadabilirsiniz.</p>
-      <a class="text-link" href="{{ products.kapali-kiymali-pide.url }}">Kapalı kıymalı pide · {{ products.kapali-kiymali-pide.price }} TL →</a>
+      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>01 · Yuvarlak</span>
+      <h2>Kavurmalı pide</h2>
+      <p>İlk kez geliyorsanız kavurmalı pidemizi yuvarlak deneyin. Ortasını ince açtığımız hamura kavurmayı yayıyor, kenarlarını fırında kabarmaya bırakıyoruz.</p>
+      <p>Fotoğraftaki gibi yumurtalı isterseniz sipariş verirken söylemeniz yeterli. Yumurta ilavesi {{ menu.eggExtraPrice }} TL.</p>
+      <a class="text-link" href="{{ products.kavurmali.url }}">Kavurmalı pide · {{ products.kavurmali.price }} TL →</a>
+      <a class="text-link" href="{{ products.yagli-pide.url }}">Yağlı pide · {{ products.yagli-pide.price }} TL →</a>
     </div>
   </section>
   <section class="guide-row" id="acik">
-    <img data-img="kavurmali-acik-tepsi" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Açık, uzun kavurmalı pide ve kızarmış kenarları">
+    <img data-img="pide-tepsiler" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Metal tepsilerde uzun, açık pide çeşitleri">
     <div>
       <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>02 · Açık</span>
       <h2>Kavurmalı kaşarlı pide</h2>
@@ -39,19 +40,20 @@
       <a class="text-link" href="{{ products.kavurmali-kasarli-pide.url }}">Kavurmalı kaşarlı pide · {{ products.kavurmali-kasarli-pide.price }} TL →</a>
     </div>
   </section>
-  <section class="guide-row" id="yuvarlak">
-    <img data-img="pide-sofrasi" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Ortada yuvarlak yumurtalı pide, çevresinde uzun pide çeşitleri">
+  <section class="guide-row" id="kapali">
+    <img data-img="kapali-pide-tugla" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Kenarları üstte birleşen kapalı pide, metal tepside">
     <div>
-      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>03 · Yuvarlak</span>
-      <h2>Tereyağlı ya da peynirli</h2>
-      <p>Ortası ince, kenarları kabarık bir pide için yuvarlak hamuru seçin. Yağlı pidede Trabzon ve Rize tereyağının tadı öne çıkar. Peynirli isterseniz kolot, imansız ve tel peynirini bir araya getirdiğimiz Trabzon pidesini yuvarlak isteyebilirsiniz.</p>
-      <a class="text-link" href="{{ products.yagli-pide.url }}">Yağlı pide · {{ products.yagli-pide.price }} TL →</a>
-      <a class="text-link" href="{{ products.trabzon-peynirli-pide.url }}">Trabzon peynirli pide · {{ products.trabzon-peynirli-pide.price }} TL →</a>
+      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>03 · Kapalı</span>
+      <h2>Kapalı kıymalı pide</h2>
+      <p>İnce açtığımız hamura dana kıymasını yayıp iki kenarı üstte birleştiriyoruz. Hamur fırında kızarırken içeride kalan buhar kıymanın suyunu koruyor.</p>
+      <p>İlk dilimi ortadan kesince yumuşak içi, uçlarda ise daha kıtır hamuru tadabilirsiniz.</p>
+      <a class="text-link" href="{{ products.kapali-kiymali-pide.url }}">Kapalı kıymalı pide · {{ products.kapali-kiymali-pide.price }} TL →</a>
     </div>
   </section>
   <section class="guide-end">
     <h2>İki kişi için bir öneri</h2>
-    <p>Bir kapalı kıymalı ile bir Trabzon peynirli pideyi paylaşarak iki farklı iç harcını deneyebilirsiniz. İki pidenin toplamı <strong>{{ pairPrice }} TL</strong>. Yumurta ilavesi pide başına {{ menu.eggExtraPrice }} TL.</p>
+    <p>Bir kavurmalı ve bir Trabzon peynirli pideyi paylaşın. Böylece kavurmanın yanında kolot, imansız ve tel peynirini de tadabilirsiniz.</p>
+    <p><a href="{{ products.kavurmali.url }}">Kavurmalı pide ({{ products.kavurmali.price }} TL)</a> ve <a href="{{ products.trabzon-peynirli-pide.url }}">Trabzon peynirli pide ({{ products.trabzon-peynirli-pide.price }} TL)</a> toplam <strong>{{ pairPrice }} TL</strong>. Yumurta ilavesi pide başına {{ menu.eggExtraPrice }} TL.</p>
     <p><a href="/hikayemiz">Tirebolu’dan Bakırköy’e uzanan mutfağımız</a> 1970’ten beri İstanbul’da. {{ site.arrival }}</p>
     <div class="story-links">
       <a class="btn btn--primary" href="/menu">Tüm menü</a>

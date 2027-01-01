@@ -132,7 +132,9 @@ def check():
         assert f'{name} {price} TL' in p.text and f'[{name}]({url}) · {price} TL' in summary, key
     guide = pages['/karadeniz-pidesi']
     prices = {it['id']: it['price'] for it in products}
-    pair = prices['kapali-kiymali-pide'] + prices['trabzon-peynirli-pide']
+    assert next(link for link in guide.urls if link.startswith('/menu#')) == '/menu#kavurmali'
+    assert '/menu#kavurmali' in pages['/'].urls and '/menu#kavurmali' in pages['/sss'].urls
+    pair = prices['kavurmali'] + prices['trabzon-peynirli-pide']
     assert f'{pair} TL' in guide.text and f"{menu['eggExtraPrice']} TL" in guide.text
     for href in guide.urls:
         if href.startswith('/menu#'):

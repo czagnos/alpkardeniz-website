@@ -5,6 +5,10 @@
       "title": "Pide ve menü",
       "items": [
         {
+          "q": "İlk kez geliyorum, hangi pideyi önerirsiniz?",
+          "a": ["İlk siparişiniz için <a href=\"/menu#kavurmali\">yuvarlak kavurmalı pidemizi</a> öneriyoruz. Fiyatı {{ products.kavurmali.price }} TL. İsterseniz {{ menu.eggExtraPrice }} TL’ye yumurta ekletebilirsiniz. İki kişiyseniz bir de <a href=\"/menu#trabzon-peynirli-pide\">Trabzon peynirli pide</a> söyleyip iki çeşidi paylaşabilirsiniz."]
+        },
+        {
           "q": "Bakırköy’de kapalı kıymalı pidenizi nasıl hazırlıyorsunuz?",
           "a": ["Alp Karadeniz Pidecisi’nde ince açtığımız hamurun içine dana kıyması koyup kenarlarını üstte birleştiriyoruz. <a href=\"/menu#kapali-kiymali-pide\">Kapalı kıymalı pide</a> {{ products.kapali-kiymali-pide.price }} TL. İsterseniz yumurta ekletebilirsiniz."]
         },

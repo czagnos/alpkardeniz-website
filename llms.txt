@@ -1,6 +1,6 @@
 # Alp Karadeniz Pidecisi
 
-> 1970’ten beri İstanbul Bakırköy’de Karadeniz pidesi yapıyoruz. Tirebolu kökenli mutfağımızda kapalı kıymalı pide, Trabzon peynirli pide ve fırın sütlaç sunuyoruz.
+> 1970’ten beri İstanbul Bakırköy’de Karadeniz pidesi yapıyoruz. İlk kez gelenlere yuvarlak kavurmalı pidemizi ve üç peynirli Trabzon pidemizi öneriyoruz.
 
 - Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul · [Harita](https://maps.app.goo.gl/pJgyAfVphbogkUYo7)
 - Her gün · 09:00 – 21:00. Ramazan ve Kurban bayramlarının ilk günü kapalıyız.
@@ -34,7 +34,7 @@
 - [Sucuklu Kaşarlı](https://alpkaradeniz.com/menu#sucuklu-kasarli) · 490 TL · Açık uzun · sucuk, kaşar
 - [Kuşbaşılı Kaşarlı](https://alpkaradeniz.com/menu#kusbasili-kasarli) · 490 TL · Dana kuşbaşı, domates, yeşil biber, kaşar
 - [Pastırmalı](https://alpkaradeniz.com/menu#pastirmali) · 520 TL · Kapalı · Kayseri pastırması
-- [Kavurmalı](https://alpkaradeniz.com/menu#kavurmali) · 520 TL · Yuvarlak · kavurma
+- [Kavurmalı Pide](https://alpkaradeniz.com/menu#kavurmali) · 520 TL · Yuvarlak · kavurma
 - [Pastırmalı Kaşarlı](https://alpkaradeniz.com/menu#pastirmali-kasarli) · 520 TL · Pastırma, kaşar
 - [Kavurmalı Kaşarlı](https://alpkaradeniz.com/menu#kavurmali-kasarli-pide) · 520 TL · Açık uzun · kavurma, kaşar
 - [Karışık](https://alpkaradeniz.com/menu#karisik) · 560 TL · Açık uzun · kavurma, pastırma, sucuk, kıyma, Trabzon peyniri, kaşar

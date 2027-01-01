@@ -138,7 +138,7 @@ function restaurantLd() {
       `${site.url}/assets/img/og-image.jpg`,
       `${site.url}${imgPath('pide-sofrasi', 1000)}`,
       `${site.url}${imgPath('sucuklu-kasarli', 1001)}`,
-      `${site.url}${imgPath('kapali-pide-tugla', 1000)}`,
+      `${site.url}${imgPath('kavurmali-pide-tabak', 1000)}`,
     ],
     telephone: site.telephone,
     email: site.email,
@@ -323,7 +323,7 @@ for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.ht
   const nav = { [page.nav]: ' aria-current="page"' };
   const ctx = {
     site, menu, products, page, nav, bodyEnd,
-    pairPrice: products['kapali-kiymali-pide'].price + products['trabzon-peynirli-pide'].price,
+    pairPrice: products.kavurmali.price + products['trabzon-peynirli-pide'].price,
     canonical: site.url + page.path,
     gallerySizes: GALLERY_SIZES,
     headStart: headExtra,

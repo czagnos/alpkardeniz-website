@@ -36,7 +36,7 @@
           "description": "Dana kuşbaşı, domates, yeşil biber, kaşar" },
         { "name": "Pastırmalı", "id": "pastirmali", "price": 520,
           "description": "Kapalı · Kayseri pastırması" },
-        { "name": "Kavurmalı", "id": "kavurmali", "price": 520,
+        { "name": "Kavurmalı Pide", "id": "kavurmali", "price": 520,
           "description": "Yuvarlak · kavurma" },
         { "name": "Pastırmalı Kaşarlı", "id": "pastirmali-kasarli", "price": 520,
           "description": "Pastırma, kaşar" },

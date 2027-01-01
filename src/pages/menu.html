@@ -2,8 +2,8 @@
 {
   "path": "/menu",
   "nav": "menu",
-  "title": "Menü ve Fiyatlar — Alp Karadeniz Pidecisi, Bakırköy",
-  "description": "Alp Karadeniz Pidecisi menüsü: kavurmalı, kaşarlı, kıymalı ve karışık Karadeniz pidesi çeşitleri, mercimek çorbası ve fırın sütlaç. Bakırköy'de, güncel fiyatlar.",
+  "title": "Menü ve fiyatlar | Alp Karadeniz Pidecisi, Bakırköy",
+  "description": "Bakırköy’deki Alp Karadeniz Pidecisi’nin kapalı kıymalı, Trabzon peynirli ve kavurmalı pideleri, mercimek çorbası ve fırın sütlaç fiyatları.",
   "menuJsonLd": true
 }
 -->
@@ -15,9 +15,16 @@
       <span class="kicker__text">Karadeniz usulü · Est. 1970</span>
       <span class="kicker__rule"></span>
     </div>
-    <h1 class="page-title">Menü</h1>
+    <h1 class="page-title" id="menu">Menü ve fiyatlar</h1>
+    <p class="reserve__intro">İlk kez geliyorsanız <a href="/karadeniz-pidesi">açık, kapalı ve yuvarlak pidelerimizi karşılaştırın</a>. Fiyatlarımız Türk lirasıdır.</p>
+    <nav class="menu-jump" aria-label="Menü bölümleri">
+      <a href="#pide-cesitleri">Pideler</a><a href="#corbalar">Çorbalar</a><a href="#tatlilar">Tatlılar</a>
+    </nav>
   </div>
 {{@ menu }}
-  <p class="faq-link"><a class="text-link" href="/sss">Sıkça sorulan sorular <span aria-hidden="true">→</span></a></p>
+  <div class="menu-visit">
+    <p>Bakırköy’deki restoranımıza gelmek için <a href="/iletisim#ulasim">yol tarifini</a> açın. Paket servis için <a href="{{ site.telephoneHref }}">{{ site.telephone }}</a> numarasını arayabilirsiniz.</p>
+    <a class="text-link" href="/sss">Sipariş ve ödeme hakkında →</a>
+  </div>
 </main>
 {{> footer }}

@@ -1,26 +1,56 @@
 # Alp Karadeniz Pidecisi
 
-> 1970'ten beri Bakırköy'de Karadeniz pidesi. İnce hamur, saf içerik ve yarım asırlık bir zanaat.
+> 1970’ten beri İstanbul Bakırköy’de Karadeniz pidesi yapıyoruz. Tirebolu kökenli mutfağımızda kapalı kıymalı pide, Trabzon peynirli pide ve fırın sütlaç sunuyoruz.
 
-- Adres: Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul
-- Telefon: +90 212 572 76 46
-- E-posta: info@alpkaradeniz.com
-- Çalışma saatleri: Her gün 09:00–21:00
-- Google Maps: https://maps.app.goo.gl/pJgyAfVphbogkUYo7
-- Instagram: https://www.instagram.com/alpkaradenizpidecisi/
+- Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul · [Harita](https://maps.app.goo.gl/pJgyAfVphbogkUYo7)
+- Her gün · 09:00 – 21:00. Ramazan ve Kurban bayramlarının ilk günü kapalıyız.
+- Bakırköy Marmaray istasyonu çıkışına ve Cumhuriyet Meydanı’na yaklaşık 50 metre mesafedeyiz. Restoranımıza ait otopark yok.
+- +90 212 572 76 46 · info@alpkaradeniz.com · [Instagram](https://www.instagram.com/alpkaradenizpidecisi/)
 
 ## Sayfalar
 
-- [Menü ve fiyatlar](https://alpkaradeniz.com/menu): pide çeşitleri, çorba ve tatlı, TL fiyatlarıyla
-- [Hikayemiz](https://alpkaradeniz.com/hikayemiz): Tirebolu'dan Bakırköy'e, 1970'ten bugüne
-- [Rezervasyon](https://alpkaradeniz.com/rezervasyon): online rezervasyon talebi
-- [İletişim](https://alpkaradeniz.com/iletisim): adres, telefon, e-posta, çalışma saatleri ve yol tarifi
-- [Sıkça Sorulan Sorular](https://alpkaradeniz.com/sss): pide çeşitleri, ziyaret, sipariş ve ödeme hakkında sık sorulanlar
+- [Ana sayfa](https://alpkaradeniz.com/)
+- [Menü ve fiyatlar](https://alpkaradeniz.com/menu)
+- [Açık, kapalı ve yuvarlak pide rehberi](https://alpkaradeniz.com/karadeniz-pidesi)
+- [Tirebolu’dan Bakırköy’e](https://alpkaradeniz.com/hikayemiz)
+- [Rezervasyon talebi](https://alpkaradeniz.com/rezervasyon)
+- [İletişim ve yol tarifi](https://alpkaradeniz.com/iletisim)
+- [Sıkça sorulan sorular](https://alpkaradeniz.com/sss)
 
-## Kısaca
+## Pide Çeşitleri
 
-- Ramazan ve Kurban Bayramı'nın ilk günü kapalı.
-- Restorana ait otopark yok; Marmaray Bakırköy istasyonu 50 metre mesafede.
-- Ödeme: nakit ve kredi/banka kartı. Multinet, Sodexo (Pluxee), Ticket gibi yemek kartları geçmiyor.
-- Teslimat: Cevizlik, Kartaltepe, Osmaniye, Zuhuratbaba ve Ataköy başta olmak üzere restorana yakın mahallelere. Yemeksepeti ve Getir'de de var.
-- Toplu sipariş ve organizasyon talepleri alınıyor: telefon veya e-posta ile.
+- [Yağlı](https://alpkaradeniz.com/menu#yagli-pide) · 360 TL · Yuvarlak · Trabzon ve Rize tereyağı
+- [Ispanaklı](https://alpkaradeniz.com/menu#ispanakli) · 360 TL · Ispanak, kaşar
+- [Patatesli](https://alpkaradeniz.com/menu#patatesli) · 360 TL · Patates, kaşar
+- [Trabzon Peynirli Pide](https://alpkaradeniz.com/menu#trabzon-peynirli-pide) · 420 TL · Kolot, imansız ve tel peyniri
+- [Kaşarlı](https://alpkaradeniz.com/menu#kasarli) · 420 TL · Pideye özel kaşar
+- [Ton Balıklı](https://alpkaradeniz.com/menu#ton-balikli) · 420 TL · Kapalı · ton balığı, domates, yeşil biber
+- [Mantarlı Kaşarlı](https://alpkaradeniz.com/menu#mantarli-kasarli) · 420 TL · Mantar, domates, biber, kaşar
+- [Kapalı Kıymalı Pide](https://alpkaradeniz.com/menu#kapali-kiymali-pide) · 440 TL · İnce hamur içinde dana kıyma
+- [Sebzeli Kıymalı](https://alpkaradeniz.com/menu#sebzeli-kiymali) · 440 TL · Dana kıyma, domates, yeşil biber
+- [Kıymalı Kaşarlı](https://alpkaradeniz.com/menu#kiymali-kasarli) · 440 TL · Dana kıyma, kaşar
+- [Kuşbaşılı](https://alpkaradeniz.com/menu#kusbasili) · 490 TL · Dana kuşbaşı, domates, yeşil biber
+- [Sucuklu](https://alpkaradeniz.com/menu#sucuklu) · 490 TL · Kapalı · sucuk
+- [Sucuklu Kaşarlı](https://alpkaradeniz.com/menu#sucuklu-kasarli) · 490 TL · Açık uzun · sucuk, kaşar
+- [Kuşbaşılı Kaşarlı](https://alpkaradeniz.com/menu#kusbasili-kasarli) · 490 TL · Dana kuşbaşı, domates, yeşil biber, kaşar
+- [Pastırmalı](https://alpkaradeniz.com/menu#pastirmali) · 520 TL · Kapalı · Kayseri pastırması
+- [Kavurmalı](https://alpkaradeniz.com/menu#kavurmali) · 520 TL · Yuvarlak · kavurma
+- [Pastırmalı Kaşarlı](https://alpkaradeniz.com/menu#pastirmali-kasarli) · 520 TL · Pastırma, kaşar
+- [Kavurmalı Kaşarlı](https://alpkaradeniz.com/menu#kavurmali-kasarli-pide) · 520 TL · Açık uzun · kavurma, kaşar
+- [Karışık](https://alpkaradeniz.com/menu#karisik) · 560 TL · Açık uzun · kavurma, pastırma, sucuk, kıyma, Trabzon peyniri, kaşar
+
+Her pideyi yuvarlak veya uzun hazırlayabiliriz. Menüdeki şekiller önerimizdir. Yumurta ilavesi +25 TL.
+
+## Çorbalar
+
+- [Mercimek Çorbası](https://alpkaradeniz.com/menu#mercimek-corbasi) · 100 TL
+
+## Tatlılar
+
+- [Fırın Sütlaç](https://alpkaradeniz.com/menu#firin-sutlac) · 160 TL
+
+## Sipariş ve ödeme
+
+- Paket servis ve eve teslimat yapıyor musunuz? Evet. +90 212 572 76 46 numarasını arayarak sipariş verebilirsiniz; Yemeksepeti ve Getir'de de varız. Cevizlik, Kartaltepe, Osmaniye, Zuhuratbaba ve Ataköy başta olmak üzere restorana yakın mahallelere teslimat yapıyoruz.
+- Toplu sipariş ve organizasyon alıyor musunuz? Evet. Toplu sipariş ve organizasyon talepleriniz için +90 212 572 76 46 numarasını arayabilir ya da info@alpkaradeniz.com adresine yazabilirsiniz.
+- Hangi ödeme yöntemleri geçiyor? Nakit ve kredi/banka kartı. Multinet, Sodexo (Pluxee), Ticket gibi yemek kartları geçmiyor.

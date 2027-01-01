@@ -10,11 +10,11 @@ alpkaradeniz.com — GitHub Pages üzerinde yayınlanan statik site.
 
 | Yol | Ne |
 | --- | --- |
-| `src/pages/*.html` | Sayfa kaynakları (`/`, `/menu`, `/hikayemiz`, `/rezervasyon`, `/iletisim`, `/sss`) |
+| `src/pages/*.html` | Sayfa kaynakları (`/`, `/menu`, `/karadeniz-pidesi`, `/hikayemiz`, `/rezervasyon`, `/iletisim`, `/sss`) |
 | `src/partials/` | Ortak `<head>`, header ve footer |
 | `src/layouts/default.html` | KVKK `.md` sayfalarının Jekyll layout kaynağı; build `_layouts/default.html`'i üretir |
 | `src/data/site.json` | İşletme bilgileri (adres, telefon, saatler, linkler) — footer ve JSON-LD buradan |
-| `src/data/menu.json` | Menü, fiyatlar ve isteğe bağlı `description` — hem görünen menü hem `Menu` JSON-LD buradan |
+| `src/data/menu.json` | Menü, fiyatlar ve isteğe bağlı `description` — menü, pide rehberi, SSS, `llms.txt` ve `Menu` JSON-LD buradan |
 | `src/data/faq.json` | SSS soru/cevapları — hem `/sss` sayfası hem `FAQPage` JSON-LD buradan; saat/telefon/adres/e-posta `site.json`'dan, yumurta ilavesi `menu.json`'dan (`eggExtraPrice`) |
 | `src/data/images.json` | Görsel boyutları (`tools/optimize-images.py` üretir) |
 | `assets/css/site.css` | Tek CSS dosyası (design system tokenları + bileşenler) |
@@ -26,13 +26,14 @@ alpkaradeniz.com — GitHub Pages üzerinde yayınlanan statik site.
 ## Düzenleme
 
 ```sh
-node src/build.mjs        # src/ -> kök dizindeki .html dosyaları, _layouts/default.html + sitemap.xml
-node tools/serve.mjs      # http://localhost:8080 (GitHub Pages gibi /menu -> menu.html)
+node src/build.mjs        # src/ -> kök dizindeki .html dosyaları, _layouts/default.html + sitemap.xml + llms.txt
+python3 -B tools/check-seo.py  # Çevrimdışı bağlantı, fiyat ve yapılandırılmış veri kontrolleri
+node tools/serve.mjs      # http://127.0.0.1:8080 (GitHub Pages gibi /menu -> menu.html)
 ```
 
-Node 18+ yeterli, `npm install` gerekmiyor. Üretilen HTML dosyalarını da commit'le.
+Node 18+ yeterli, `npm install` gerekmiyor. Kontroller için Python 3.9+ gerekir. Üretilen HTML, site haritası ve `llms.txt` dosyalarını da commit’le.
 
-- Fiyat değişikliği: `src/data/menu.json` → build.
+- Fiyat değişikliği: `src/data/menu.json` → build. Yeni ürüne benzersiz, küçük harf, rakam ve tirelerden oluşan bir `id` ver. Ürün adını değiştirirken paylaşılan bağlantıları korumak için `id` değerini sabit tut.
 - Adres/telefon/saat: `src/data/site.json` → build. Google İşletme Profili ile birebir aynı yazılmalı.
 - Yeni fotoğraf: `tools/optimize-images.py` içindeki listeye ekle, WebP'leri üret, sayfada
   `<img data-img="ad" sizes="…" alt="…">` olarak kullan.

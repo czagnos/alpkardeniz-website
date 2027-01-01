@@ -4,45 +4,45 @@
   "sections": [
     {
       "title": "Pide Çeşitleri",
-      "note": "Her pide yuvarlak veya uzun yapılabilir; açıklamadaki şekil önerimizdir. Yumurta ilavesi +{{ eggExtraPrice }}",
+      "note": "Tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz. Yumurta ilavesi +{{ eggExtraPrice }} TL.",
       "items": [
-        { "name": "Yağlı", "price": 360,
+        { "name": "Yağlı", "id": "yagli-pide", "price": 360,
           "description": "Yuvarlak · Trabzon ve Rize tereyağı" },
-        { "name": "Ispanaklı", "price": 360,
+        { "name": "Ispanaklı", "id": "ispanakli", "price": 360,
           "description": "Ispanak, kaşar" },
-        { "name": "Patatesli", "price": 360,
+        { "name": "Patatesli", "id": "patatesli", "price": 360,
           "description": "Patates, kaşar" },
-        { "name": "Trabzon Peynirli", "price": 420,
+        { "name": "Trabzon Peynirli Pide", "id": "trabzon-peynirli-pide", "price": 420,
           "description": "Kolot, imansız ve tel peyniri" },
-        { "name": "Kaşarlı", "price": 420,
+        { "name": "Kaşarlı", "id": "kasarli", "price": 420,
           "description": "Pideye özel kaşar" },
-        { "name": "Ton Balıklı", "price": 420,
+        { "name": "Ton Balıklı", "id": "ton-balikli", "price": 420,
           "description": "Kapalı · ton balığı, domates, yeşil biber" },
-        { "name": "Mantarlı Kaşarlı", "price": 420,
+        { "name": "Mantarlı Kaşarlı", "id": "mantarli-kasarli", "price": 420,
           "description": "Mantar, domates, biber, kaşar" },
-        { "name": "Kıymalı", "price": 440,
-          "description": "Kapalı · dana kıyma" },
-        { "name": "Sebzeli Kıymalı", "price": 440,
+        { "name": "Kapalı Kıymalı Pide", "id": "kapali-kiymali-pide", "price": 440,
+          "description": "İnce hamur içinde dana kıyma" },
+        { "name": "Sebzeli Kıymalı", "id": "sebzeli-kiymali", "price": 440,
           "description": "Dana kıyma, domates, yeşil biber" },
-        { "name": "Kıymalı Kaşarlı", "price": 440,
+        { "name": "Kıymalı Kaşarlı", "id": "kiymali-kasarli", "price": 440,
           "description": "Dana kıyma, kaşar" },
-        { "name": "Kuşbaşılı", "price": 490,
+        { "name": "Kuşbaşılı", "id": "kusbasili", "price": 490,
           "description": "Dana kuşbaşı, domates, yeşil biber" },
-        { "name": "Sucuklu", "price": 490,
+        { "name": "Sucuklu", "id": "sucuklu", "price": 490,
           "description": "Kapalı · sucuk" },
-        { "name": "Sucuklu Kaşarlı", "price": 490,
+        { "name": "Sucuklu Kaşarlı", "id": "sucuklu-kasarli", "price": 490,
           "description": "Açık uzun · sucuk, kaşar" },
-        { "name": "Kuşbaşılı Kaşarlı", "price": 490,
+        { "name": "Kuşbaşılı Kaşarlı", "id": "kusbasili-kasarli", "price": 490,
           "description": "Dana kuşbaşı, domates, yeşil biber, kaşar" },
-        { "name": "Pastırmalı", "price": 520,
+        { "name": "Pastırmalı", "id": "pastirmali", "price": 520,
           "description": "Kapalı · Kayseri pastırması" },
-        { "name": "Kavurmalı", "price": 520,
+        { "name": "Kavurmalı Pide", "id": "kavurmali", "price": 520,
           "description": "Yuvarlak · kavurma" },
-        { "name": "Pastırmalı Kaşarlı", "price": 520,
+        { "name": "Pastırmalı Kaşarlı", "id": "pastirmali-kasarli", "price": 520,
           "description": "Pastırma, kaşar" },
-        { "name": "Kavurmalı Kaşarlı", "price": 520,
+        { "name": "Kavurmalı Kaşarlı", "id": "kavurmali-kasarli-pide", "price": 520,
           "description": "Açık uzun · kavurma, kaşar" },
-        { "name": "Karışık", "price": 560,
+        { "name": "Karışık", "id": "karisik", "price": 560,
           "description": "Açık uzun · kavurma, pastırma, sucuk, kıyma, Trabzon peyniri, kaşar" }
       ]
     },
@@ -50,14 +50,14 @@
       "title": "Çorbalar",
       "note": "",
       "items": [
-        { "name": "Mercimek Çorbası", "price": 100 }
+        { "name": "Mercimek Çorbası", "id": "mercimek-corbasi", "price": 100 }
       ]
     },
     {
       "title": "Tatlılar",
       "note": "",
       "items": [
-        { "name": "Fırın Sütlaç", "price": 160 }
+        { "name": "Fırın Sütlaç", "id": "firin-sutlac", "price": 160 }
       ]
     }
   ]

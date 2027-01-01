@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sıkça Sorulan Sorular — Alp Karadeniz Pidecisi, Bakırköy</title>
 <meta name="description" content="Alp Karadeniz Pidecisi hakkında sık sorulanlar: pide çeşitleri, çalışma saatleri, rezervasyon, ulaşım, paket servis, teslimat ve ödeme yöntemleri.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://alpkaradeniz.com/sss">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -20,12 +21,13 @@
 <meta name="twitter:title" content="Sıkça Sorulan Sorular — Alp Karadeniz Pidecisi, Bakırköy">
 <meta name="twitter:description" content="Alp Karadeniz Pidecisi hakkında sık sorulanlar: pide çeşitleri, çalışma saatleri, rezervasyon, ulaşım, paket servis, teslimat ve ödeme yöntemleri.">
 <meta name="twitter:image" content="https://alpkaradeniz.com/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="Alp Karadeniz Pidecisi salonu — ceviz masalar, yeşil sandalyeler">
 <meta name="theme-color" content="#1B2E20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=13a0508a">
+<link rel="stylesheet" href="/assets/css/site.css?v=5a46dd01">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,9 +36,15 @@
       "@type": "Restaurant",
       "@id": "https://alpkaradeniz.com/#restaurant",
       "name": "Alp Karadeniz Pidecisi",
+      "description": "1970’ten beri İstanbul Bakırköy’de Karadeniz pidesi yapıyoruz. Menümüzde yuvarlak kavurmalı, Trabzon peynirli ve kapalı kıymalı pide çeşitleri var.",
       "url": "https://alpkaradeniz.com/",
       "logo": "https://alpkaradeniz.com/assets/img/logo.png",
-      "image": "https://alpkaradeniz.com/assets/img/og-image.jpg",
+      "image": [
+        "https://alpkaradeniz.com/assets/img/og-image.jpg",
+        "https://alpkaradeniz.com/assets/img/pide-sofrasi-1000.webp",
+        "https://alpkaradeniz.com/assets/img/sucuklu-kasarli-1001.webp",
+        "https://alpkaradeniz.com/assets/img/kavurmali-pide-tabak-1000.webp"
+      ],
       "telephone": "+90 212 572 76 46",
       "email": "info@alpkaradeniz.com",
       "address": {
@@ -71,7 +79,12 @@
       "priceRange": "100–560 TRY",
       "currenciesAccepted": "TRY",
       "foundingDate": "1970",
-      "hasMenu": "https://alpkaradeniz.com/menu",
+      "menu": "https://alpkaradeniz.com/menu",
+      "hasMenu": {
+        "@id": "https://alpkaradeniz.com/menu#menu",
+        "@type": "Menu",
+        "url": "https://alpkaradeniz.com/menu"
+      },
       "acceptsReservations": "https://alpkaradeniz.com/rezervasyon",
       "sameAs": [
         "https://www.instagram.com/alpkaradenizpidecisi/",
@@ -86,18 +99,59 @@
       }
     },
     {
+      "@type": "WebSite",
+      "@id": "https://alpkaradeniz.com/#website",
+      "name": "Alp Karadeniz Pidecisi",
+      "url": "https://alpkaradeniz.com/",
+      "publisher": {
+        "@id": "https://alpkaradeniz.com/#restaurant"
+      },
+      "inLanguage": "tr"
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://alpkaradeniz.com/sss#webpage",
       "url": "https://alpkaradeniz.com/sss",
       "name": "Sıkça Sorulan Sorular — Alp Karadeniz Pidecisi, Bakırköy",
       "inLanguage": "tr",
+      "description": "Alp Karadeniz Pidecisi hakkında sık sorulanlar: pide çeşitleri, çalışma saatleri, rezervasyon, ulaşım, paket servis, teslimat ve ödeme yöntemleri.",
+      "isPartOf": {
+        "@id": "https://alpkaradeniz.com/#website"
+      },
+      "about": {
+        "@id": "https://alpkaradeniz.com/#restaurant"
+      },
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kavurmalı pideye yumurta dahil mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Kavurmalı pide 520 TL. Fotoğrafta görünen yumurtayı isteğe bağlı olarak ekliyoruz. Yumurta ilavesi 25 TL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bakırköy’de kapalı kıymalı pidenizi nasıl hazırlıyorsunuz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alp Karadeniz Pidecisi’nde ince açtığımız hamurun içine dana kıyması koyup kenarlarını üstte birleştiriyoruz. Kapalı kıymalı pide 440 TL. İsterseniz yumurta ekletebilirsiniz."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Trabzon peynirli pidede hangi peynirler var?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kolot, imansız ve tel peyniri kullanıyoruz. Trabzon peynirli pide 420 TL. Diğer çeşitler için pide rehberimize göz atabilirsiniz."
+          }
+        },
         {
           "@type": "Question",
           "name": "Karadeniz pidesi nedir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Karadeniz pidesi ince açılan hamurla, kayık biçiminde yapılan ve tereyağıyla pişen bir pidedir. Biz Trabzon ve Rize tereyağı, Trabzon peyniri (kolot, imansız, tel) ve kıyma ile kuşbaşında dana eti kullanıyoruz; köklerimiz Tirebolu'ya dayanıyor."
+            "text": "Karadeniz pidesinin açık, kapalı ve yuvarlak çeşitleri var. Biz hamuru ince açıyoruz. Trabzon ve Rize tereyağı kullanıyor, kıymalı ve kuşbaşılı pidelerimizi dana etiyle hazırlıyoruz."
           }
         },
         {
@@ -113,7 +167,7 @@
           "name": "Pideyi istediğim şekilde yaptırabilir miyim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet. Her pide yuvarlak veya uzun yapılabilir; menüdeki şekil bizim önerimizdir."
+            "text": "Evet. Menüdeki tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz."
           }
         },
         {
@@ -153,7 +207,7 @@
           "name": "Çalışma saatleriniz nedir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Her gün 09:00–21:00 açığız. Ramazan ve Kurban Bayramı'nın ilk günü kapalıyız."
+            "text": "Her gün 09:00–21:00 arasında açığız. Ramazan ve Kurban bayramlarının ilk günü kapalıyız."
           }
         },
         {
@@ -174,10 +228,10 @@
         },
         {
           "@type": "Question",
-          "name": "Restorana nasıl gelinir?",
+          "name": "Alp Karadeniz Pidecisi nerede? Marmaray ile nasıl gelinir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul. Bakırköy Cumhuriyet Meydanı'na ve Marmaray Bakırköy istasyonu çıkışına 50 metre uzaklıktayız."
+            "text": "Güncel adresimiz Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul. Bakırköy Marmaray istasyonu çıkışına ve Cumhuriyet Meydanı’na yaklaşık 50 metre mesafedeyiz. Yol tarifi ve iletişim bilgileri."
           }
         },
         {
@@ -185,7 +239,7 @@
           "name": "Otopark var mı?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Restorana ait otopark yok. Marmaray Bakırköy istasyonu 50 metre mesafede olduğu için toplu taşımayla gelmek en kolayı."
+            "text": "Restoranımıza ait otopark yok. Bakırköy Marmaray istasyonu çıkışına ve Cumhuriyet Meydanı’na yaklaşık 50 metre mesafedeyiz."
           }
         },
         {
@@ -242,7 +296,7 @@
       <span class="logo"><span class="logo__name">Alp <span class="logo__yolk">Karadeniz</span></span><span class="logo__sub"><span class="logo__rule"></span>Pidecisi · Est. 1970<span class="logo__rule"></span></span></span>
     </a>
     <nav class="site-nav" aria-label="Ana menü">
-      <a class="site-nav__link" href="/hikayemiz">Hikayemiz</a>
+      <a class="site-nav__link" href="/hikayemiz">Hikâyemiz</a>
       <a class="site-nav__link" href="/menu">Menü</a>
       <a class="site-nav__link" href="/iletisim">İletişim</a>
       <a class="site-nav__cta" href="/rezervasyon">Rezervasyon</a>
@@ -268,8 +322,20 @@
       <span class="menu-section__line"></span>
     </div>
     <div class="faq__item">
+      <h3 class="faq__q">Kavurmalı pideye yumurta dahil mi?</h3>
+      <p class="faq__a">Hayır. <a href="/menu#kavurmali">Kavurmalı pide</a> 520 TL. Fotoğrafta görünen yumurtayı isteğe bağlı olarak ekliyoruz. Yumurta ilavesi 25 TL.</p>
+    </div>
+    <div class="faq__item">
+      <h3 class="faq__q">Bakırköy’de kapalı kıymalı pidenizi nasıl hazırlıyorsunuz?</h3>
+      <p class="faq__a">Alp Karadeniz Pidecisi’nde ince açtığımız hamurun içine dana kıyması koyup kenarlarını üstte birleştiriyoruz. <a href="/menu#kapali-kiymali-pide">Kapalı kıymalı pide</a> 440 TL. İsterseniz yumurta ekletebilirsiniz.</p>
+    </div>
+    <div class="faq__item">
+      <h3 class="faq__q">Trabzon peynirli pidede hangi peynirler var?</h3>
+      <p class="faq__a">Kolot, imansız ve tel peyniri kullanıyoruz. <a href="/menu#trabzon-peynirli-pide">Trabzon peynirli pide</a> 420 TL. Diğer çeşitler için <a href="/karadeniz-pidesi">pide rehberimize</a> göz atabilirsiniz.</p>
+    </div>
+    <div class="faq__item">
       <h3 class="faq__q">Karadeniz pidesi nedir?</h3>
-      <p class="faq__a">Karadeniz pidesi ince açılan hamurla, kayık biçiminde yapılan ve tereyağıyla pişen bir pidedir. Biz Trabzon ve Rize tereyağı, Trabzon peyniri (kolot, imansız, tel) ve kıyma ile kuşbaşında dana eti kullanıyoruz; köklerimiz Tirebolu'ya dayanıyor.</p>
+      <p class="faq__a">Karadeniz pidesinin açık, kapalı ve yuvarlak çeşitleri var. Biz hamuru ince açıyoruz. Trabzon ve Rize tereyağı kullanıyor, kıymalı ve kuşbaşılı pidelerimizi dana etiyle hazırlıyoruz.</p>
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Açık, kapalı ve yuvarlak pide arasındaki fark nedir?</h3>
@@ -281,7 +347,7 @@
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Pideyi istediğim şekilde yaptırabilir miyim?</h3>
-      <p class="faq__a">Evet. Her pide yuvarlak veya uzun yapılabilir; <a href="/menu">menüdeki</a> şekil bizim önerimizdir.</p>
+      <p class="faq__a">Evet. <a href="/menu">Menüdeki</a> tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz.</p>
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Pideye yumurta eklenebilir mi?</h3>
@@ -307,7 +373,7 @@
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Çalışma saatleriniz nedir?</h3>
-      <p class="faq__a">Her gün 09:00–21:00 açığız. Ramazan ve Kurban Bayramı'nın ilk günü kapalıyız.</p>
+      <p class="faq__a">Her gün 09:00–21:00 arasında açığız. Ramazan ve Kurban bayramlarının ilk günü kapalıyız.</p>
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Kahvaltı var mı?</h3>
@@ -318,12 +384,12 @@
       <p class="faq__a">Gerekli değil; hafta sonları yer ayırtmanızı öneririz. <a href="/rezervasyon">Rezervasyon sayfamızdaki</a> formdan ya da <a href="tel:+902125727646">+90 212 572 76 46</a> numarasından rezervasyon yapabilirsiniz. 12 kişiden kalabalık gruplar için lütfen arayın.</p>
     </div>
     <div class="faq__item">
-      <h3 class="faq__q">Restorana nasıl gelinir?</h3>
-      <p class="faq__a"><a href="https://maps.app.goo.gl/pJgyAfVphbogkUYo7" target="_blank" rel="noopener">Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul</a>. Bakırköy Cumhuriyet Meydanı'na ve Marmaray Bakırköy istasyonu çıkışına 50 metre uzaklıktayız.</p>
+      <h3 class="faq__q">Alp Karadeniz Pidecisi nerede? Marmaray ile nasıl gelinir?</h3>
+      <p class="faq__a">Güncel adresimiz <a href="https://maps.app.goo.gl/pJgyAfVphbogkUYo7" target="_blank" rel="noopener">Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul</a>. Bakırköy Marmaray istasyonu çıkışına ve Cumhuriyet Meydanı’na yaklaşık 50 metre mesafedeyiz. <a href="/iletisim#ulasim">Yol tarifi ve iletişim bilgileri</a>.</p>
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Otopark var mı?</h3>
-      <p class="faq__a">Restorana ait otopark yok. Marmaray Bakırköy istasyonu 50 metre mesafede olduğu için toplu taşımayla gelmek en kolayı.</p>
+      <p class="faq__a">Restoranımıza ait otopark yok. Bakırköy Marmaray istasyonu çıkışına ve Cumhuriyet Meydanı’na yaklaşık 50 metre mesafedeyiz.</p>
     </div>
     <div class="faq__item">
       <h3 class="faq__q">Çocuklarla gelmeye uygun mu?</h3>
@@ -360,9 +426,9 @@
       <p class="site-footer__row">
         <span>Alp Karadeniz Pidecisi</span>
         <span class="site-footer__sep" aria-hidden="true">·</span>
-        <span>Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul</span>
+        <a href="/iletisim">Cevizlik, Hüsreviye Sk. No: 34, 34142 Bakırköy/İstanbul</a>
         <span class="site-footer__sep" aria-hidden="true">·</span>
-        <span>Her gün 09:00–21:00</span>
+        <a href="/iletisim#saatler">Her gün · 09:00 – 21:00</a>
       </p>
       <p class="site-footer__row">
         <a href="mailto:info@alpkaradeniz.com">info@alpkaradeniz.com</a>
@@ -372,6 +438,8 @@
         <a href="https://maps.app.goo.gl/pJgyAfVphbogkUYo7" target="_blank" rel="noopener">Google Maps</a>
         <span class="site-footer__sep" aria-hidden="true">·</span>
         <a href="https://www.instagram.com/alpkaradenizpidecisi/" target="_blank" rel="noopener">Instagram</a>
+        <span class="site-footer__sep" aria-hidden="true">·</span>
+        <a href="/karadeniz-pidesi">Pide rehberi</a>
         <span class="site-footer__sep" aria-hidden="true">·</span>
         <a href="/sss">SSS</a>
         <span class="site-footer__sep" aria-hidden="true">·</span>
@@ -385,4 +453,3 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "15c40c90fb494dddaf247301760b21ab"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-

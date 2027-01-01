@@ -25,6 +25,22 @@ const menu = readJson('data/menu.json');
 const images = readJson('data/images.json');
 const faq = readJson('data/faq.json');
 
+// Ürün bağlantıları, sayfadaki fiyatlar ve JSON-LD aynı kaydı kullanır.
+site.hoursDisplay = `Her gün · ${site.opens} – ${site.closes}`;
+const slug = (s) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const products = Object.create(null);
+for (const section of menu.sections) {
+  for (const item of section.items) {
+    if (!item.id || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id) || products[item.id]) {
+      throw new Error(`Ürün bağlantısı eksik, geçersiz veya tekrarlı: ${item.name}`);
+    }
+    if (!Number.isFinite(item.price) || item.price < 0) throw new Error(`Fiyat geçersiz: ${item.name}`);
+    item.url = `/menu#${item.id}`;
+    products[item.id] = item;
+  }
+}
+
 // Yol tarifi (Google Maps URLs): place_id öncelikli, koordinat yedek
 site.directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.latitude},${site.geo.longitude}&destination_place_id=${site.googlePlaceId}`;
 
@@ -86,14 +102,14 @@ const fmtPrice = (n) => String(n);
 
 function menuHtml() {
   return menu.sections.map((sec) => {
-    const items = sec.items.map((it) => `      <li class="menu-item${it.description ? ' menu-item--desc' : ''}">
-        <span class="menu-item__name">${esc(it.name)}</span>
+    const items = sec.items.map((it) => `      <li id="${it.id}" class="menu-item${it.description ? ' menu-item--desc' : ''}">
+        <a class="menu-item__name" href="#${it.id}">${esc(it.name)}</a>
         <span class="menu-item__dots" aria-hidden="true"></span>
-        <span class="menu-item__price">${fmtPrice(it.price)}<span class="visually-hidden"> TL</span></span>${it.description ? `
+        <span class="menu-item__price">${fmtPrice(it.price)} <span class="menu-item__unit">TL</span></span>${it.description ? `
         <span class="menu-item__desc">${esc(it.description)}</span>` : ''}
       </li>`).join('\n');
     const note = sec.note ? `\n    <p class="menu-section__note">${esc(menuNote(sec.note))}</p>` : '';
-    return `  <section class="menu-section">
+    return `  <section class="menu-section" id="${slug(sec.title)}">
     <div class="menu-section__head">
       <h2 class="menu-section__title">${esc(sec.title)}</h2>
       <span class="menu-section__line"></span>
@@ -115,9 +131,15 @@ function restaurantLd() {
     '@type': 'Restaurant',
     '@id': `${site.url}/#restaurant`,
     name: site.name,
+    description: site.description,
     url: `${site.url}/`,
     logo: `${site.url}/assets/img/logo.png`,
-    image: `${site.url}/assets/img/og-image.jpg`,
+    image: [
+      `${site.url}/assets/img/og-image.jpg`,
+      `${site.url}${imgPath('pide-sofrasi', 1000)}`,
+      `${site.url}${imgPath('sucuklu-kasarli', 1001)}`,
+      `${site.url}${imgPath('kavurmali-pide-tabak', 1000)}`,
+    ],
     telephone: site.telephone,
     email: site.email,
     address: { '@type': 'PostalAddress', ...site.address },
@@ -132,7 +154,8 @@ function restaurantLd() {
     priceRange: priceRange(),
     currenciesAccepted: menu.currency,
     foundingDate: site.foundingDate,
-    hasMenu: `${site.url}/menu`,
+    menu: `${site.url}/menu`,
+    hasMenu: { '@id': `${site.url}/menu#menu`, '@type': 'Menu', url: `${site.url}/menu` },
     acceptsReservations: `${site.url}/rezervasyon`,
     sameAs: [site.instagram, site.mapsUrl, site.facebook],
     paymentAccepted: site.paymentAccepted,
@@ -145,44 +168,54 @@ function menuLd() {
   return {
     '@type': 'Menu',
     '@id': `${site.url}/menu#menu`,
-    name: 'Menü',
+    name: `${site.name} – Menü ve fiyatlar`,
     url: `${site.url}/menu`,
     inLanguage: 'tr',
     hasMenuSection: menu.sections.map((sec) => ({
       '@type': 'MenuSection',
+      '@id': `${site.url}/menu#${slug(sec.title)}`,
       name: sec.title,
       ...(sec.note ? { description: menuNote(sec.note) } : {}),
       hasMenuItem: sec.items.map((it) => ({
         '@type': 'MenuItem',
+        '@id': site.url + it.url,
+        url: site.url + it.url,
         name: it.name,
         ...(it.description ? { description: it.description } : {}),
-        offers: { '@type': 'Offer', price: String(it.price), priceCurrency: menu.currency },
+        offers: { '@type': 'Offer', price: String(it.price), priceCurrency: menu.currency, url: site.url + it.url },
       })),
     })),
   };
 }
 
-function contactLd(page) {
+function webPageLd(page) {
+  const type = page.contactJsonLd ? 'ContactPage' : page.nav === 'story' ? 'AboutPage' : 'WebPage';
   return {
-    '@type': 'ContactPage',
+    '@type': type,
     '@id': `${site.url}${page.path}#webpage`,
     url: site.url + page.path,
     name: page.title,
     inLanguage: 'tr',
-    mainEntity: { '@id': `${site.url}/#restaurant` },
+    description: page.description,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#restaurant` },
+    mainEntity: { '@id': page.menuJsonLd ? `${site.url}/menu#menu` : `${site.url}/#restaurant` },
   };
 }
 
 // SSS: görünen HTML ve FAQPage JSON-LD aynı kaynaktan (src/data/faq.json).
 // Cevap blokları: metin -> <p>, { list: [...] } -> <ul>. Metindeki {{ site.x }} / {{ menu.x }} doldurulur.
-const faqFill = (s) => s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, p) => {
-  const v = get({ site, menu }, p);
-  if (v === undefined) throw new Error(`faq.json: tanımsız değer: ${p}`);
-  return esc(v);
+const fillData = (s, encode = String) => s.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, p) => {
+  const v = get({ site, menu, products }, p);
+  if (v === undefined) throw new Error(`Tanımsız veri: ${p}`);
+  return encode(v);
 });
+const faqFill = (s) => fillData(s, esc);
 const faqText = (html) => html.replace(/<[^>]+>/g, '')
   .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const faqBlocks = (a) => a.map((b) => (typeof b === 'string' ? { p: faqFill(b) } : { list: b.list.map(faqFill) }));
+
+const answerText = (a) => faqBlocks(a).map((b) => (b.p ? faqText(b.p) : b.list.map(faqText).join(' '))).join(' ');
 
 function faqHtml() {
   return faq.groups.map((g) => {
@@ -204,27 +237,27 @@ ${items}
 
 function faqLd(page) {
   return {
+    ...webPageLd(page),
     '@type': 'FAQPage',
-    '@id': `${site.url}${page.path}#webpage`,
-    url: site.url + page.path,
-    name: page.title,
-    inLanguage: 'tr',
     mainEntity: faq.groups.flatMap((g) => g.items.map((it) => ({
       '@type': 'Question',
       name: it.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faqBlocks(it.a).map((b) => (b.p ? faqText(b.p) : b.list.map(faqText).join(' '))).join(' '),
+        text: answerText(it.a),
       },
     }))),
   };
 }
 
 function jsonLd(page) {
-  const graph = [restaurantLd()];
+  const graph = [restaurantLd(), {
+    '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: `${site.url}/`,
+    publisher: { '@id': `${site.url}/#restaurant` }, inLanguage: 'tr',
+  }];
   if (page.menuJsonLd) graph.push(menuLd());
-  if (page.contactJsonLd) graph.push(contactLd(page));
-  if (page.faqJsonLd) graph.push(faqLd(page));
+  // KVKK sayfalarındaki Liquid değişkenleri JSON'a taşınmamalı.
+  if (page.nav) graph.push(page.faqJsonLd ? faqLd(page) : webPageLd(page));
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">\n${json}\n</script>`;
 }
@@ -253,7 +286,7 @@ function render(tpl, ctx) {
     }
   });
   out = out.replace(/\{\{\{\s*([\w.]+)\s*\}\}\}/g, (_, p) => get(ctx, p) ?? '');
-  out = out.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, p) => {
+  out = out.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (_, p) => {
     const v = get(ctx, p);
     if (v === undefined) throw new Error(`tanımsız değer: ${p}`);
     return esc(v);
@@ -269,7 +302,7 @@ const GALLERY_SIZES = '(min-width: 1240px) 379px, (min-width: 884px) calc((100vw
 const sitemapPath = join(ROOT, 'sitemap.xml');
 const oldSitemap = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
 const oldLastmod = (loc) => (oldSitemap.match(new RegExp(`<loc>${loc}</loc>\\s*<lastmod>([^<]+)</lastmod>`)) || [])[1];
-const today = new Date().toISOString().slice(0, 10);
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Istanbul' }).format(new Date());
 const sitemapEntries = [];
 
 for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.html'))) {
@@ -277,6 +310,7 @@ for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.ht
   const fm = raw.match(/^<!--\s*(\{[\s\S]*?\})\s*-->\n/);
   if (!fm) throw new Error(`${file}: sayfa ayarları (JSON yorum) eksik`);
   const page = JSON.parse(fm[1]);
+  page.description = fillData(page.description);
   raw = raw.slice(fm[0].length);
   const block = (name) => {
     const m = raw.match(new RegExp(`<!--@${name}-->\\n?([\\s\\S]*?)<!--@end${name}-->\\n?`));
@@ -288,12 +322,12 @@ for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.ht
   const bodyEnd = block('body');
   const nav = { [page.nav]: ' aria-current="page"' };
   const ctx = {
-    site, page, nav, bodyEnd,
+    site, menu, products, page, nav, bodyEnd,
     canonical: site.url + page.path,
     gallerySizes: GALLERY_SIZES,
     headStart: headExtra,
   };
-  const html = render(readFileSync(join(SRC, 'partials', 'head.html'), 'utf8') + raw, ctx);
+  const html = render(readFileSync(join(SRC, 'partials', 'head.html'), 'utf8') + raw, ctx).trimEnd() + '\n';
   const outPath = join(ROOT, file);
   const changed = !existsSync(outPath) || readFileSync(outPath, 'utf8') !== html;
   writeFileSync(outPath, html);
@@ -320,7 +354,7 @@ for (const file of readdirSync(join(SRC, 'pages')).filter((f) => f.endsWith('.ht
   console.log(`_layouts/default.html  ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
 }
 
-const order = ['/', '/menu', '/hikayemiz', '/rezervasyon', '/iletisim', '/sss'].map((p) => site.url + p);
+const order = ['/', '/menu', '/karadeniz-pidesi', '/hikayemiz', '/rezervasyon', '/iletisim', '/sss'].map((p) => site.url + p);
 sitemapEntries.sort((a, b) => order.indexOf(a.loc) - order.indexOf(b.loc));
 writeFileSync(sitemapPath, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -328,3 +362,32 @@ ${sitemapEntries.map((e) => `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.
 </urlset>
 `);
 console.log(`sitemap.xml  ${sitemapEntries.length} URL`);
+
+// Bu düz metin özeti de ziyaretçiye gösterdiğimiz aynı verilerden üretilir.
+const summary = [
+  `# ${site.name}`, '', `> ${site.description}`, '',
+  `- ${site.addressDisplay} · [Harita](${site.mapsUrl})`,
+  `- ${site.hoursDisplay}. ${site.holidayNote}`,
+  `- ${site.arrival} ${site.parking}`,
+  `- ${site.telephone} · ${site.email} · [Instagram](${site.instagram})`,
+  '', '## Sayfalar', '',
+  ...[
+    ['Ana sayfa', '/'], ['Menü ve fiyatlar', '/menu'],
+    ['Açık, kapalı ve yuvarlak pide rehberi', '/karadeniz-pidesi'],
+    ['Tirebolu’dan Bakırköy’e', '/hikayemiz'], ['Rezervasyon talebi', '/rezervasyon'],
+    ['İletişim ve yol tarifi', '/iletisim'], ['Sıkça sorulan sorular', '/sss'],
+  ].map(([label, path]) => `- [${label}](${site.url}${path})`),
+];
+for (const sec of menu.sections) {
+  summary.push('', '## ' + sec.title, '');
+  for (const item of sec.items) {
+    summary.push(`- [${item.name}](${site.url}${item.url}) · ${fmtPrice(item.price)} TL${item.description ? ' · ' + item.description : ''}`);
+  }
+  if (sec.note) summary.push('', menuNote(sec.note));
+}
+for (const group of faq.groups.filter(g => g.summary)) {
+  summary.push('', '## ' + group.title, '');
+  for (const item of group.items) summary.push(`- ${item.q} ${answerText(item.a)}`);
+}
+writeFileSync(join(ROOT, 'llms.txt'), summary.join('\n') + '\n');
+console.log(`llms.txt  ${Object.keys(products).length} ürün`);

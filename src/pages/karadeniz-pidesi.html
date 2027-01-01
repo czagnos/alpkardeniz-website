@@ -1,0 +1,64 @@
+<!--
+{
+  "path": "/karadeniz-pidesi",
+  "nav": "guide",
+  "title": "Karadeniz pidesi rehberi | Alp Karadeniz Pidecisi, İstanbul",
+  "description": "Yuvarlak, açık ve kapalı Karadeniz pidelerinin farkları, iç malzemeleri ve Bakırköy’deki Alp Karadeniz Pidecisi’nin güncel fiyatları."
+}
+-->
+{{> header }}
+<main id="icerik" class="guide">
+  <div class="page-head">
+    <div class="kicker">
+      <span class="kicker__rule"></span>
+      <span class="kicker__text">Bakırköy · İstanbul</span>
+      <span class="kicker__rule"></span>
+    </div>
+    <h1 class="page-title">Karadeniz pidesi çeşitleri</h1>
+    <p class="reserve__intro">Hamuru yuvarlak ya da uzun açıyoruz. Fırında açık pidelerin üstü kızarırken kapalı pidelerin içi kendi buharıyla pişiyor.</p>
+    <nav aria-label="Pide şekilleri" class="menu-jump">
+      <a href="#yuvarlak">Yuvarlak</a><a href="#acik">Açık</a><a href="#kapali">Kapalı</a>
+    </nav>
+  </div>
+  <section class="guide-row" id="yuvarlak">
+    <img data-img="kavurmali-pide-tabak" data-eager sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Ahşap tabakta yuvarlak kavurmalı pide, isteğe bağlı yumurta ilavesiyle">
+    <div>
+      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>01 · Yuvarlak</span>
+      <h2>Kavurmalı pide</h2>
+      <p>Hamuru yuvarlak açıp kavurmayı ince tabanın üzerine yayıyoruz. Kenarları fırında kabarıp kızarıyor.</p>
+      <p>Fotoğraftaki yumurta isteğe bağlı. Yumurta ilavesi {{ menu.eggExtraPrice }} TL.</p>
+      <a class="text-link" href="{{ products.kavurmali.url }}">Kavurmalı pide · {{ products.kavurmali.price }} TL →</a>
+    </div>
+  </section>
+  <section class="guide-row" id="acik">
+    <img data-img="pide-tepsiler" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Metal tepsilerde uzun, açık pide çeşitleri">
+    <div>
+      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>02 · Açık</span>
+      <h2>Kavurmalı kaşarlı pide</h2>
+      <p>Hamuru uzun açıp kenarlarını içe kıvırıyoruz. Ortası açık kaldığı için kavurmanın üzerindeki kaşar fırında eriyip kızarıyor. İnce kenarlar da kıtırlaşıyor.</p>
+      <a class="text-link" href="{{ products.kavurmali-kasarli-pide.url }}">Kavurmalı kaşarlı pide · {{ products.kavurmali-kasarli-pide.price }} TL →</a>
+    </div>
+  </section>
+  <section class="guide-row" id="kapali">
+    <img data-img="kapali-pide-tugla" sizes="(min-width: 1080px) 455px, (min-width: 760px) 43vw, calc(100vw - 48px)" alt="Kenarları üstte birleşen kapalı pide, metal tepside">
+    <div>
+      <span class="section-heading__eyebrow"><span class="section-heading__rule"></span>03 · Kapalı</span>
+      <h2>Kapalı kıymalı pide</h2>
+      <p>İnce açtığımız hamura dana kıymasını yayıp iki kenarı üstte birleştiriyoruz. Hamur fırında kızarırken içeride kalan buhar kıymanın suyunu koruyor.</p>
+      <p>Pidenin ortası yumuşak, uçları daha kıtır oluyor.</p>
+      <a class="text-link" href="{{ products.kapali-kiymali-pide.url }}">Kapalı kıymalı pide · {{ products.kapali-kiymali-pide.price }} TL →</a>
+    </div>
+  </section>
+  <section class="guide-end">
+    <h2>Peynir ve tereyağı</h2>
+    <p><a href="{{ products.trabzon-peynirli-pide.url }}">Trabzon peynirli pidede</a> kolot, imansız ve tel peyniri kullanıyoruz. Fiyatı {{ products.trabzon-peynirli-pide.price }} TL.</p>
+    <p><a href="{{ products.yagli-pide.url }}">Yağlı pideyi</a> Trabzon ve Rize tereyağıyla hazırlıyoruz. Fiyatı {{ products.yagli-pide.price }} TL.</p>
+    <p><a href="/hikayemiz">Tirebolu’dan Bakırköy’e uzanan mutfağımız</a> 1970’ten beri İstanbul’da. {{ site.arrival }}</p>
+    <div class="story-links">
+      <a class="btn btn--primary" href="/menu">Tüm menü</a>
+      <a class="text-link" href="/iletisim#ulasim">Yol tarifi →</a>
+      <a class="text-link" href="/rezervasyon">Rezervasyon →</a>
+    </div>
+  </section>
+</main>
+{{> footer }}

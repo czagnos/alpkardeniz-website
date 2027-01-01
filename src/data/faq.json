@@ -5,8 +5,20 @@
       "title": "Pide ve menü",
       "items": [
         {
+          "q": "Kavurmalı pideye yumurta dahil mi?",
+          "a": ["Hayır. <a href=\"/menu#kavurmali\">Kavurmalı pide</a> {{ products.kavurmali.price }} TL. Fotoğrafta görünen yumurtayı isteğe bağlı olarak ekliyoruz. Yumurta ilavesi {{ menu.eggExtraPrice }} TL."]
+        },
+        {
+          "q": "Bakırköy’de kapalı kıymalı pidenizi nasıl hazırlıyorsunuz?",
+          "a": ["Alp Karadeniz Pidecisi’nde ince açtığımız hamurun içine dana kıyması koyup kenarlarını üstte birleştiriyoruz. <a href=\"/menu#kapali-kiymali-pide\">Kapalı kıymalı pide</a> {{ products.kapali-kiymali-pide.price }} TL. İsterseniz yumurta ekletebilirsiniz."]
+        },
+        {
+          "q": "Trabzon peynirli pidede hangi peynirler var?",
+          "a": ["Kolot, imansız ve tel peyniri kullanıyoruz. <a href=\"/menu#trabzon-peynirli-pide\">Trabzon peynirli pide</a> {{ products.trabzon-peynirli-pide.price }} TL. Diğer çeşitler için <a href=\"/karadeniz-pidesi\">pide rehberimize</a> göz atabilirsiniz."]
+        },
+        {
           "q": "Karadeniz pidesi nedir?",
-          "a": ["Karadeniz pidesi ince açılan hamurla, kayık biçiminde yapılan ve tereyağıyla pişen bir pidedir. Biz Trabzon ve Rize tereyağı, Trabzon peyniri (kolot, imansız, tel) ve kıyma ile kuşbaşında dana eti kullanıyoruz; köklerimiz Tirebolu'ya dayanıyor."]
+          "a": ["Karadeniz pidesinin açık, kapalı ve yuvarlak çeşitleri var. Biz hamuru ince açıyoruz. Trabzon ve Rize tereyağı kullanıyor, kıymalı ve kuşbaşılı pidelerimizi dana etiyle hazırlıyoruz."]
         },
         {
           "q": "Açık, kapalı ve yuvarlak pide arasındaki fark nedir?",
@@ -18,7 +30,7 @@
         },
         {
           "q": "Pideyi istediğim şekilde yaptırabilir miyim?",
-          "a": ["Evet. Her pide yuvarlak veya uzun yapılabilir; <a href=\"/menu\">menüdeki</a> şekil bizim önerimizdir."]
+          "a": ["Evet. <a href=\"/menu\">Menüdeki</a> tüm pidelerimizi isteğinize göre yuvarlak veya uzun hazırlayabiliriz."]
         },
         {
           "q": "Pideye yumurta eklenebilir mi?",
@@ -43,7 +55,7 @@
       "items": [
         {
           "q": "Çalışma saatleriniz nedir?",
-          "a": ["Her gün {{ site.opens }}–{{ site.closes }} açığız. Ramazan ve Kurban Bayramı'nın ilk günü kapalıyız."]
+          "a": ["Her gün {{ site.opens }}–{{ site.closes }} arasında açığız. {{ site.holidayNote }}"]
         },
         {
           "q": "Kahvaltı var mı?",
@@ -54,12 +66,12 @@
           "a": ["Gerekli değil; hafta sonları yer ayırtmanızı öneririz. <a href=\"/rezervasyon\">Rezervasyon sayfamızdaki</a> formdan ya da <a href=\"{{ site.telephoneHref }}\">{{ site.telephone }}</a> numarasından rezervasyon yapabilirsiniz. 12 kişiden kalabalık gruplar için lütfen arayın."]
         },
         {
-          "q": "Restorana nasıl gelinir?",
-          "a": ["<a href=\"{{ site.mapsUrl }}\" target=\"_blank\" rel=\"noopener\">{{ site.addressDisplay }}</a>. Bakırköy Cumhuriyet Meydanı'na ve Marmaray Bakırköy istasyonu çıkışına 50 metre uzaklıktayız."]
+          "q": "Alp Karadeniz Pidecisi nerede? Marmaray ile nasıl gelinir?",
+          "a": ["Güncel adresimiz <a href=\"{{ site.mapsUrl }}\" target=\"_blank\" rel=\"noopener\">{{ site.addressDisplay }}</a>. {{ site.arrival }} <a href=\"/iletisim#ulasim\">Yol tarifi ve iletişim bilgileri</a>."]
         },
         {
           "q": "Otopark var mı?",
-          "a": ["Restorana ait otopark yok. Marmaray Bakırköy istasyonu 50 metre mesafede olduğu için toplu taşımayla gelmek en kolayı."]
+          "a": ["{{ site.parking }} {{ site.arrival }}"]
         },
         {
           "q": "Çocuklarla gelmeye uygun mu?",
@@ -73,6 +85,7 @@
     },
     {
       "title": "Sipariş ve ödeme",
+      "summary": true,
       "items": [
         {
           "q": "Paket servis ve eve teslimat yapıyor musunuz?",
